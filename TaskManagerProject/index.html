@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOITX — Get Sh*t Done</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  </head>
+  <body class="dark-mode">
+
+    <!-- Animated BG -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-grid"></div>
+
+    <!-- >>>>>>>>> HEADER >>>>>>>>> -->
+    <header class="header">
+      <div class="header-inner">
+
+        <div class="brand">
+          <div class="brand-badge"><i class="fa-solid fa-bolt"></i></div>
+          <div class="brand-text">
+            <h1 class="brand-name">DOITX</h1>
+            <span class="brand-tag">get sh*t done.</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="counter-pill" id="taskCounter">
+            <i class="fa-solid fa-list-check"></i>
+            <span id="counterText">0 tasks</span>
+          </div>
+          <button class="theme-btn" id="darkModeToggle" title="Toggle theme">
+            <i class="fa-solid fa-sun" id="themeIcon"></i>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- >>>>>>>>> MAIN >>>>>>>>> -->
+    <main class="main">
+      <div class="container">
+
+        <!-- Stats bar -->
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-num" id="statAllNum">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num yellow" id="statPendingNum">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num green" id="statCompletedNum">0</span>
+            <span class="stat-label">Done</span>
+          </div>
+        </div>
+
+        <!-- Two-column layout -->
+        <div class="two-col">
+
+          <!-- LEFT: Form -->
+          <div class="left-col">
+            <div class="form-card">
+              <div class="form-head">
+                <div class="form-head-left">
+                  <div class="form-icon-box"><i class="fa-solid fa-plus" id="formIcon"></i></div>
+                  <h2 class="form-title" id="formTitle">New Task</h2>
+                </div>
+                <button class="cancel-btn" id="cancelEditBtn" style="display:none">
+                  <i class="fa-solid fa-xmark"></i> Cancel
+                </button>
+              </div>
+
+              <form id="taskForm" novalidate>
+
+                <div class="field-group">
+                  <label class="field-label" for="taskTitle">
+                    <i class="fa-solid fa-heading"></i> Title <span class="req">*</span>
+                  </label>
+                  <input type="text" id="taskTitle" class="field-input" placeholder="What needs to get done?" maxlength="100" autocomplete="off"/>
+                  <span class="err-msg" id="titleError"></span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="taskDesc">
+                    <i class="fa-solid fa-align-left"></i> Details
+                  </label>
+                  <textarea id="taskDesc" class="field-input field-textarea" placeholder="Drop some context here..." rows="3" maxlength="500"></textarea>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="taskDueDate">
+                    <i class="fa-solid fa-calendar-days"></i> Due Date <span class="req">*</span>
+                  </label>
+                  <input type="date" id="taskDueDate" class="field-input"/>
+                  <span class="err-msg" id="dateError"></span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="taskPriority">
+                    <i class="fa-solid fa-fire"></i> Priority
+                  </label>
+                  <select id="taskPriority" class="field-input field-select">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="taskCategory">
+                    <i class="fa-solid fa-tag"></i> Category
+                  </label>
+                  <select id="taskCategory" class="field-input field-select">
+                    <option value="general">General</option>
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="learning">Learning</option>
+                    <option value="health">Health</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                  <i class="fa-solid fa-bolt"></i>
+                  <span id="submitBtnText">Drop it in</span>
+                </button>
+
+              </form>
+            </div>
+          </div>
+
+          <!-- RIGHT: Tasks -->
+          <div class="right-col">
+
+            <!-- Search + Filter + Export -->
+            <div class="controls-bar">
+              <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass search-ico"></i>
+                <input type="search" id="searchInput" class="search-input" placeholder="Search the grind..."/>
+              </div>
+              <div class="filter-tabs">
+                <button class="ftab active" data-filter="all"><i class="fa-solid fa-border-all"></i> All</button>
+                <button class="ftab" data-filter="pending"><i class="fa-solid fa-hourglass-half"></i> Pending</button>
+                <button class="ftab" data-filter="completed"><i class="fa-solid fa-circle-check"></i> Done</button>
+              </div>
+              <button class="export-btn" id="exportBtn">
+                <i class="fa-solid fa-file-export"></i> Export
+              </button>
+            </div>
+
+            <!-- Task list -->
+            <div class="task-list-area">
+              <div class="empty-state" id="emptyState">
+                <i class="fa-solid fa-rocket empty-ico"></i>
+                <p class="empty-head">Nothing here yet!</p>
+                <p class="empty-sub">Add your first task and start the grind 🔥</p>
+              </div>
+              <div class="task-grid" id="taskGrid" role="list"></div>
+            </div>
+
+          </div>
+          <!-- end right-col -->
+
+        </div>
+        <!-- end two-col -->
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Built by <strong>Avinash Kumar</strong> &nbsp;·&nbsp; DOITX v1.0 &nbsp;<i class="fa-solid fa-bolt" style="color:#ffe066"></i></p>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Delete Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-box" role="dialog" aria-modal="true">
+        <div class="modal-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h3 class="modal-title">Delete this task?</h3>
+        <p class="modal-body">No cap — this can't be undone.</p>
+        <div class="modal-btns">
+          <button class="modal-cancel" id="cancelDeleteBtn"><i class="fa-solid fa-xmark"></i> Nah</button>
+          <button class="modal-delete" id="confirmDeleteBtn"><i class="fa-solid fa-trash"></i> Delete it</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
